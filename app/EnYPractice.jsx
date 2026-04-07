@@ -1,4 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import PracticeShell from "../components/PracticeShell";
+import ProgressHeader from "../components/ProgressHeader";
+import QuestionCard from "../components/QuestionCard";
+import FeedbackCard from "../components/FeedbackCard";
 
 const LEVELS = ["A1-A2", "B1", "B2"];
 const POLARITY = ["positif", "négatif"];
@@ -65,40 +69,40 @@ const RESPOND_BANK = {
 // ═══════════════════════════════════════════
 const FILL_BANK = {
   "A1-A2": [
-    { sentence: "___, j'en ai besoin.", pronoun: "en", verb: "avoir besoin de", examples: ["Du temps", "D'aide", "De repos", "D'argent"] },
-    { sentence: "___, j'y vais demain.", pronoun: "y", verb: "aller à", examples: ["Au bureau", "À la banque", "À Paris", "Au supermarché"] },
-    { sentence: "___, j'en mange tous les jours.", pronoun: "en", verb: "manger + partitif", examples: ["Du pain", "Du riz", "Des fruits", "Du fromage"] },
-    { sentence: "___, j'y habite depuis deux ans.", pronoun: "y", verb: "habiter à", examples: ["À Paris", "À Lyon", "En France", "À Marseille"] },
-    { sentence: "___, j'en bois le matin.", pronoun: "en", verb: "boire + partitif", examples: ["Du café", "Du thé", "Du jus d'orange", "De l'eau"] },
-    { sentence: "___, j'y retourne cet été.", pronoun: "y", verb: "retourner à/en", examples: ["En Italie", "Au Japon", "À Singapour", "En Espagne"] },
-    { sentence: "___, j'en veux bien.", pronoun: "en", verb: "vouloir + partitif", examples: ["Du gâteau", "De la soupe", "Du vin", "Des frites"] },
-    { sentence: "___, j'y reste ce soir.", pronoun: "y", verb: "rester à", examples: ["À la maison", "Au bureau", "À l'hôtel", "Chez moi"] },
-    { sentence: "___, j'en achète chaque semaine.", pronoun: "en", verb: "acheter + partitif", examples: ["Des légumes", "Du pain", "Des fleurs", "Du chocolat"] },
-    { sentence: "___, j'y suis allé hier.", pronoun: "y", verb: "aller à (passé composé)", examples: ["Au cinéma", "À la poste", "Au marché", "À la pharmacie"] },
+    { sentence: "___, j'en ai besoin.", sentenceEn: "___, I need it / some.", pronoun: "en", verb: "avoir besoin de", examples: ["Du temps", "D'aide", "De repos", "D'argent"] },
+    { sentence: "___, j'y vais demain.", sentenceEn: "___, I'm going there tomorrow.", pronoun: "y", verb: "aller à", examples: ["Au bureau", "À la banque", "À Paris", "Au supermarché"] },
+    { sentence: "___, j'en mange tous les jours.", sentenceEn: "___, I eat some every day.", pronoun: "en", verb: "manger + partitif", examples: ["Du pain", "Du riz", "Des fruits", "Du fromage"] },
+    { sentence: "___, j'y habite depuis deux ans.", sentenceEn: "___, I've lived there for two years.", pronoun: "y", verb: "habiter à", examples: ["À Paris", "À Lyon", "En France", "À Marseille"] },
+    { sentence: "___, j'en bois le matin.", sentenceEn: "___, I drink some in the morning.", pronoun: "en", verb: "boire + partitif", examples: ["Du café", "Du thé", "Du jus d'orange", "De l'eau"] },
+    { sentence: "___, j'y retourne cet été.", sentenceEn: "___, I'm going back there this summer.", pronoun: "y", verb: "retourner à/en", examples: ["En Italie", "Au Japon", "À Singapour", "En Espagne"] },
+    { sentence: "___, j'en veux bien.", sentenceEn: "___, I'd like some.", pronoun: "en", verb: "vouloir + partitif", examples: ["Du gâteau", "De la soupe", "Du vin", "Des frites"] },
+    { sentence: "___, j'y reste ce soir.", sentenceEn: "___, I'm staying there tonight.", pronoun: "y", verb: "rester à", examples: ["À la maison", "Au bureau", "À l'hôtel", "Chez moi"] },
+    { sentence: "___, j'en achète chaque semaine.", sentenceEn: "___, I buy some every week.", pronoun: "en", verb: "acheter + partitif", examples: ["Des légumes", "Du pain", "Des fleurs", "Du chocolat"] },
+    { sentence: "___, j'y suis allé hier.", sentenceEn: "___, I went there yesterday.", pronoun: "y", verb: "aller à (passé composé)", examples: ["Au cinéma", "À la poste", "Au marché", "À la pharmacie"] },
   ],
   "B1": [
-    { sentence: "___, je m'en souviens.", pronoun: "en", verb: "se souvenir de", examples: ["De cette soirée", "De son nom", "De ce film", "De notre conversation"] },
-    { sentence: "___, je m'en occupe.", pronoun: "en", verb: "s'occuper de", examples: ["De la réservation", "Du dossier", "De la commande", "Des enfants"] },
-    { sentence: "___, je m'en excuse.", pronoun: "en", verb: "s'excuser de", examples: ["De mon retard", "De cette erreur", "De mon absence", "De ce malentendu"] },
-    { sentence: "___, j'y pense souvent.", pronoun: "y", verb: "penser à", examples: ["À mon avenir", "À ce projet", "À mes vacances", "À cette idée"] },
-    { sentence: "___, je m'y intéresse beaucoup.", pronoun: "y", verb: "s'intéresser à", examples: ["À la politique", "À l'art", "À la cuisine", "À l'intelligence artificielle"] },
-    { sentence: "___, j'en ai envie.", pronoun: "en", verb: "avoir envie de", examples: ["De voyager", "De dormir", "D'un café", "De changer de travail"] },
-    { sentence: "___, j'y ai réfléchi.", pronoun: "y", verb: "réfléchir à", examples: ["À ta proposition", "À cette offre", "À notre plan", "À ce problème"] },
-    { sentence: "___, j'en ai marre.", pronoun: "en", verb: "en avoir marre de", examples: ["De ce travail", "De la pluie", "D'attendre", "De cette situation"] },
-    { sentence: "___, je m'y suis habitué.", pronoun: "y", verb: "s'habituer à", examples: ["À la vie parisienne", "Au froid", "Au décalage horaire", "À ce rythme"] },
-    { sentence: "___, j'en ai parlé au patron.", pronoun: "en", verb: "parler de", examples: ["De mon projet", "De cette idée", "Du budget", "De ma promotion"] },
+    { sentence: "___, je m'en souviens.", sentenceEn: "___, I remember it.", pronoun: "en", verb: "se souvenir de", examples: ["De cette soirée", "De son nom", "De ce film", "De notre conversation"] },
+    { sentence: "___, je m'en occupe.", sentenceEn: "___, I'm taking care of it.", pronoun: "en", verb: "s'occuper de", examples: ["De la réservation", "Du dossier", "De la commande", "Des enfants"] },
+    { sentence: "___, je m'en excuse.", sentenceEn: "___, I apologize for it.", pronoun: "en", verb: "s'excuser de", examples: ["De mon retard", "De cette erreur", "De mon absence", "De ce malentendu"] },
+    { sentence: "___, j'y pense souvent.", sentenceEn: "___, I think about it often.", pronoun: "y", verb: "penser à", examples: ["À mon avenir", "À ce projet", "À mes vacances", "À cette idée"] },
+    { sentence: "___, je m'y intéresse beaucoup.", sentenceEn: "___, I'm very interested in it.", pronoun: "y", verb: "s'intéresser à", examples: ["À la politique", "À l'art", "À la cuisine", "À l'intelligence artificielle"] },
+    { sentence: "___, j'en ai envie.", sentenceEn: "___, I feel like it.", pronoun: "en", verb: "avoir envie de", examples: ["De voyager", "De dormir", "D'un café", "De changer de travail"] },
+    { sentence: "___, j'y ai réfléchi.", sentenceEn: "___, I thought about it.", pronoun: "y", verb: "réfléchir à", examples: ["À ta proposition", "À cette offre", "À notre plan", "À ce problème"] },
+    { sentence: "___, j'en ai marre.", sentenceEn: "___, I'm fed up with it.", pronoun: "en", verb: "en avoir marre de", examples: ["De ce travail", "De la pluie", "D'attendre", "De cette situation"] },
+    { sentence: "___, je m'y suis habitué.", sentenceEn: "___, I got used to it.", pronoun: "y", verb: "s'habituer à", examples: ["À la vie parisienne", "Au froid", "Au décalage horaire", "À ce rythme"] },
+    { sentence: "___, j'en ai parlé au patron.", sentenceEn: "___, I talked to the boss about it.", pronoun: "en", verb: "parler de", examples: ["De mon projet", "De cette idée", "Du budget", "De ma promotion"] },
   ],
   "B2": [
-    { sentence: "___, je m'en méfie.", pronoun: "en", verb: "se méfier de", examples: ["De cette offre", "De ses promesses", "De ce type", "Des apparences"] },
-    { sentence: "___, ils s'en sont rendu compte trop tard.", pronoun: "en", verb: "se rendre compte de", examples: ["De l'erreur", "Du problème", "De la fraude", "De son absence"] },
-    { sentence: "___, elle s'y attend depuis longtemps.", pronoun: "y", verb: "s'attendre à", examples: ["À une promotion", "À un refus", "À ce changement", "À des difficultés"] },
-    { sentence: "___, j'y tiens énormément.", pronoun: "y", verb: "tenir à", examples: ["À ce poste", "À cette montre", "À notre amitié", "À ma liberté"] },
-    { sentence: "___, il faut que je m'en débarrasse.", pronoun: "en", verb: "se débarrasser de", examples: ["De ces vieilles affaires", "De cette habitude", "De ce meuble", "De ces documents"] },
-    { sentence: "___, je ne m'y attendais pas.", pronoun: "y", verb: "s'attendre à", examples: ["À cette réaction", "À ce résultat", "À son départ", "À une telle réponse"] },
-    { sentence: "___, ils s'en sont plaints.", pronoun: "en", verb: "se plaindre de", examples: ["De la nourriture", "Du bruit", "Du service", "Des conditions de travail"] },
-    { sentence: "___, je m'y étais préparé.", pronoun: "y", verb: "se préparer à", examples: ["À cet examen", "À cette réunion", "Au pire", "À un long voyage"] },
-    { sentence: "___, on ne s'en lasse jamais.", pronoun: "en", verb: "se lasser de", examples: ["De cette musique", "De ce paysage", "De ses histoires", "De la bonne cuisine"] },
-    { sentence: "___, je ne m'y oppose pas.", pronoun: "y", verb: "s'opposer à", examples: ["À cette décision", "À ce changement", "À sa demande", "À cette réforme"] },
+    { sentence: "___, je m'en méfie.", sentenceEn: "___, I'm wary of it.", pronoun: "en", verb: "se méfier de", examples: ["De cette offre", "De ses promesses", "De ce type", "Des apparences"] },
+    { sentence: "___, ils s'en sont rendu compte trop tard.", sentenceEn: "___, they realized it too late.", pronoun: "en", verb: "se rendre compte de", examples: ["De l'erreur", "Du problème", "De la fraude", "De son absence"] },
+    { sentence: "___, elle s'y attend depuis longtemps.", sentenceEn: "___, she's been expecting it for a long time.", pronoun: "y", verb: "s'attendre à", examples: ["À une promotion", "À un refus", "À ce changement", "À des difficultés"] },
+    { sentence: "___, j'y tiens énormément.", sentenceEn: "___, I care deeply about it.", pronoun: "y", verb: "tenir à", examples: ["À ce poste", "À cette montre", "À notre amitié", "À ma liberté"] },
+    { sentence: "___, il faut que je m'en débarrasse.", sentenceEn: "___, I need to get rid of it.", pronoun: "en", verb: "se débarrasser de", examples: ["De ces vieilles affaires", "De cette habitude", "De ce meuble", "De ces documents"] },
+    { sentence: "___, je ne m'y attendais pas.", sentenceEn: "___, I wasn't expecting it.", pronoun: "y", verb: "s'attendre à", examples: ["À cette réaction", "À ce résultat", "À son départ", "À une telle réponse"] },
+    { sentence: "___, ils s'en sont plaints.", sentenceEn: "___, they complained about it.", pronoun: "en", verb: "se plaindre de", examples: ["De la nourriture", "Du bruit", "Du service", "Des conditions de travail"] },
+    { sentence: "___, je m'y étais préparé.", sentenceEn: "___, I had prepared for it.", pronoun: "y", verb: "se préparer à", examples: ["À cet examen", "À cette réunion", "Au pire", "À un long voyage"] },
+    { sentence: "___, on ne s'en lasse jamais.", sentenceEn: "___, you never get tired of it.", pronoun: "en", verb: "se lasser de", examples: ["De cette musique", "De ce paysage", "De ses histoires", "De la bonne cuisine"] },
+    { sentence: "___, je ne m'y oppose pas.", sentenceEn: "___, I'm not opposed to it.", pronoun: "y", verb: "s'opposer à", examples: ["À cette décision", "À ce changement", "À sa demande", "À cette réforme"] },
   ],
 };
 
@@ -149,87 +153,94 @@ const TRANSFORM_BANK = {
 };
 
 // ═══════════════════════════════════════════
-// MODE 4: STORY — read paragraph, identify what en/y replaces
+// MODE 4: STORY — read paragraph, rewrite repeated parts with en/y
 // ═══════════════════════════════════════════
 const STORY_BANK = {
   "A1-A2": [
     {
       title: "Le matin de Sophie",
-      text: "Sophie sort de la boulangerie. Elle (1) EN revient avec deux croissants. Elle mange un croissant dans la rue, elle (2) EN mange un autre chez elle. Ensuite elle va au bureau. Elle (3) Y arrive à 9h.",
+      text: "Sophie sort de la boulangerie. (1) Elle revient de la boulangerie avec deux croissants. Elle mange un croissant dans la rue, puis (2) elle mange un autre croissant chez elle. Ensuite elle va au bureau. (3) Elle arrive au bureau a 9h.",
+      textEn: "Sophie leaves the bakery. (1) She comes back from the bakery with two croissants. She eats one croissant in the street, then (2) she eats another croissant at home. Then she goes to the office. (3) She gets to the office at 9 a.m.",
       questions: [
-        { num: 1, marked: "EN", answer: "de la boulangerie", verb: "revenir de" },
-        { num: 2, marked: "EN", answer: "un croissant / des croissants", verb: "manger + partitif" },
-        { num: 3, marked: "Y", answer: "au bureau", verb: "arriver à" },
-      ]
+        { num: 1, target: "de la boulangerie", answer: "Elle en revient", verb: "revenir de" },
+        { num: 2, target: "un autre croissant", answer: "elle en mange un autre", acceptable: ["elle en mange"], verb: "manger" },
+        { num: 3, target: "au bureau", answer: "Elle y arrive", acceptable: ["elle y arrive a"], verb: "arriver a" },
+      ],
     },
     {
       title: "Les courses de Paul",
-      text: "Paul va au supermarché. Il (1) Y va tous les samedis. Il achète des fruits et il (2) EN prend beaucoup. En rentrant, il passe devant la pharmacie mais il n'(3) Y entre pas.",
+      text: "Paul va au supermarche. (1) Il va au supermarche tous les samedis. Il achete des fruits et (2) il prend beaucoup de fruits. En rentrant, il passe devant la pharmacie mais (3) il n'entre pas dans la pharmacie.",
+      textEn: "Paul goes to the supermarket. (1) He goes to the supermarket every Saturday. He buys fruit and (2) takes a lot of fruit. On the way home, he passes the pharmacy but (3) he does not go into the pharmacy.",
       questions: [
-        { num: 1, marked: "Y", answer: "au supermarché", verb: "aller à" },
-        { num: 2, marked: "EN", answer: "des fruits", verb: "prendre + partitif" },
-        { num: 3, marked: "Y", answer: "à la pharmacie / dans la pharmacie", verb: "entrer dans/à" },
-      ]
+        { num: 1, target: "au supermarche", answer: "Il y va", verb: "aller a" },
+        { num: 2, target: "de fruits", answer: "il en prend beaucoup", verb: "prendre" },
+        { num: 3, target: "dans la pharmacie", answer: "il n'y entre pas", verb: "entrer dans" },
+      ],
     },
     {
-      title: "Le weekend de Léa",
-      text: "Léa part de Marseille vendredi soir. Elle (1) EN part à 18h. Elle va chez ses parents à Lyon. Elle (2) Y reste tout le weekend. Le dimanche, elle fait du gâteau et elle (3) EN donne à ses voisins.",
+      title: "Le weekend de Lea",
+      text: "Lea part de Marseille vendredi soir. (1) Elle part de Marseille a 18h. Elle va chez ses parents a Lyon. (2) Elle reste chez ses parents a Lyon tout le weekend. Le dimanche, elle fait du gateau et (3) elle donne du gateau a ses voisins.",
+      textEn: "Lea leaves Marseille on Friday evening. (1) She leaves Marseille at 6 p.m. She goes to her parents' home in Lyon. (2) She stays at her parents' home in Lyon all weekend. On Sunday, she makes cake and (3) gives cake to her neighbors.",
       questions: [
-        { num: 1, marked: "EN", answer: "de Marseille", verb: "partir de" },
-        { num: 2, marked: "Y", answer: "chez ses parents à Lyon", verb: "rester à" },
-        { num: 3, marked: "EN", answer: "du gâteau", verb: "donner + partitif" },
-      ]
+        { num: 1, target: "de Marseille", answer: "Elle en part", verb: "partir de" },
+        { num: 2, target: "chez ses parents a Lyon", answer: "Elle y reste", verb: "rester a" },
+        { num: 3, target: "du gateau", answer: "elle en donne", verb: "donner" },
+      ],
     },
   ],
   "B1": [
     {
-      title: "Le retour de Marc",
-      text: "Marc arrive tout juste de la gare. Il (1) EN revient avec trois grosses valises. Il est épuisé car il a dû porter ses bagages tout seul, mais il ne s'(2) EN plaint pas. En ouvrant son courrier, il voit une lettre de son patron. Il (3) EN avait presque oublié l'existence. Elle mentionne un nouveau projet à Londres. Marc (4) EN rêve depuis des mois ! Il doit maintenant appeler sa collègue Julie, car c'est elle qui s'(5) EN occupe en son absence. Il est impatient de savoir si elle (6) EN a déjà discuté avec la direction.",
+      title: "La preparation de Nina",
+      text: "Nina pense a sa presentation depuis le reveil. (1) Elle pense a sa presentation meme sous la douche. Elle relit ensuite ses notes et (2) elle se souvient de ses notes presque par coeur. En arrivant au centre culturel, elle hesite un instant, mais (3) elle entre dans le centre culturel avec assurance. Son ami Karim lui parle d'un atelier photo organise le soir meme. (4) Nina s'interesse tout de suite a cet atelier photo. Comme elle doit encore terminer son diaporama, elle demande a sa soeur de l'aider, car sa soeur s'occupe deja du diaporama pour un autre evenement. (5) Heureusement, sa soeur s'occupe du diaporama tres efficacement. Avant de partir, Karim demande aussi si Nina a deja discute de l'atelier photo avec les autres participants. (6) Nina n'a pas encore discute de l'atelier photo avec eux.",
+      textEn: "Nina has been thinking about her presentation since waking up. (1) She thinks about her presentation even in the shower. She then rereads her notes and (2) remembers her notes almost by heart. When she arrives at the community center, she hesitates for a moment, but (3) goes into the community center confidently. Her friend Karim tells her about a photography workshop that evening. (4) Nina immediately becomes interested in that workshop. Since she still has to finish her slideshow, she asks her sister for help, because her sister is already handling the slideshow for another event. (5) Fortunately, her sister is taking care of the slideshow very efficiently. Before leaving, Karim also asks whether Nina has already discussed the workshop with the other participants. (6) Nina has not yet discussed the workshop with them.",
       questions: [
-        { num: 1, marked: "EN", answer: "de la gare", verb: "revenir de" },
-        { num: 2, marked: "EN", answer: "de porter ses bagages / de la situation", verb: "se plaindre de" },
-        { num: 3, marked: "EN", answer: "de la lettre / de son existence", verb: "oublier l'existence de" },
-        { num: 4, marked: "EN", answer: "du projet à Londres / d'aller à Londres", verb: "rêver de" },
-        { num: 5, marked: "EN", answer: "du projet / du travail de Marc", verb: "s'occuper de" },
-        { num: 6, marked: "EN", answer: "du projet", verb: "discuter de" },
-      ]
+        { num: 1, target: "a sa presentation", answer: "Elle y pense", verb: "penser a" },
+        { num: 2, target: "de ses notes", answer: "elle s'en souvient presque par coeur", verb: "se souvenir de" },
+        { num: 3, target: "dans le centre culturel", answer: "elle y entre", verb: "entrer dans" },
+        { num: 4, target: "a cet atelier photo", answer: "Nina s'y interesse tout de suite", verb: "s'interesser a" },
+        { num: 5, target: "du diaporama", answer: "sa soeur s'en occupe tres efficacement", verb: "s'occuper de" },
+        { num: 6, target: "de l'atelier photo", answer: "Nina n'en a pas encore discute", verb: "discuter de" },
+      ],
     },
     {
-      title: "La journée d'Amélie",
-      text: "Amélie pense à son entretien d'embauche. Elle (1) Y pense depuis ce matin. Sa mère lui a donné des conseils et elle s'(2) EN souvient très bien. Elle arrive au bureau de recrutement. Elle (3) Y entre avec confiance. Le recruteur parle du poste à pourvoir. Amélie s'(4) Y intéresse beaucoup. À la fin, il lui propose un deuxième entretien. Elle (5) EN est ravie !",
+      title: "La journee d'Amelie",
+      text: "Amelie pense a son entretien d'embauche. (1) Elle pense a son entretien d'embauche depuis ce matin. Sa mere lui a donne des conseils et (2) elle se souvient tres bien des conseils de sa mere. Elle arrive au bureau de recrutement. (3) Elle entre dans le bureau de recrutement avec confiance. Le recruteur parle du poste a pourvoir. (4) Amelie s'interesse beaucoup au poste a pourvoir. A la fin, il lui propose un deuxieme entretien. (5) Elle est ravie de cette proposition.",
+      textEn: "Amelie is thinking about her job interview. (1) She has been thinking about her job interview since this morning. Her mother gave her advice and (2) she remembers her mother's advice very well. She arrives at the recruitment office. (3) She goes into the recruitment office confidently. The recruiter talks about the position to be filled. (4) Amelie is very interested in the position to be filled. At the end, he offers her a second interview. (5) She is delighted about this offer.",
       questions: [
-        { num: 1, marked: "Y", answer: "à son entretien d'embauche", verb: "penser à" },
-        { num: 2, marked: "EN", answer: "des conseils de sa mère", verb: "se souvenir de" },
-        { num: 3, marked: "Y", answer: "au bureau de recrutement", verb: "entrer dans/à" },
-        { num: 4, marked: "Y", answer: "au poste à pourvoir", verb: "s'intéresser à" },
-        { num: 5, marked: "EN", answer: "du deuxième entretien / de la proposition", verb: "être ravi de" },
-      ]
+        { num: 1, target: "a son entretien d'embauche", answer: "Elle y pense", verb: "penser a" },
+        { num: 2, target: "des conseils de sa mere", answer: "elle s'en souvient tres bien", verb: "se souvenir de" },
+        { num: 3, target: "dans le bureau de recrutement", answer: "Elle y entre", verb: "entrer dans" },
+        { num: 4, target: "au poste a pourvoir", answer: "Amelie s'y interesse beaucoup", verb: "s'interesser a" },
+        { num: 5, target: "de cette proposition", answer: "Elle en est ravie", verb: "etre ravi de" },
+      ],
     },
   ],
   "B2": [
     {
       title: "Le projet de Thomas",
-      text: "Thomas s'est lancé dans un projet ambitieux. Il s'(1) Y est préparé pendant des mois. Ses collègues se sont moqués de son idée, mais il ne s'(2) EN est pas soucié. Le directeur s'(3) Y est opposé au début, mais Thomas a insisté. Il s'est rendu compte des risques et il s'(4) EN est accommodé. Finalement, le projet a réussi. Tout le monde s'(5) EN souviendra longtemps. Thomas s'(6) Y attendait, mais la satisfaction n'en est pas moins grande.",
+      text: "Thomas s'est lance dans un projet ambitieux. (1) Il s'est prepare a ce projet ambitieux pendant des mois. Ses collegues se sont moques de son idee, mais (2) il ne s'est pas soucie des moqueries de ses collegues. Le directeur (3) s'est oppose au projet au debut, mais Thomas a insiste. Il s'est rendu compte des risques et (4) il s'est accommode des risques. Finalement, le projet a reussi. (5) Tout le monde se souviendra du projet longtemps. Thomas (6) s'attendait a cette reussite, mais la satisfaction n'en est pas moins grande.",
+      textEn: "Thomas started an ambitious project. (1) He prepared for this ambitious project for months. His colleagues made fun of his idea, but (2) he did not worry about his colleagues' mockery. The director (3) was opposed to the project at first, but Thomas insisted. He realized the risks and (4) adapted to the risks. In the end, the project succeeded. (5) Everyone will remember the project for a long time. Thomas (6) expected this success, but the satisfaction is still no less great.",
       questions: [
-        { num: 1, marked: "Y", answer: "au projet / à ce projet ambitieux", verb: "se préparer à" },
-        { num: 2, marked: "EN", answer: "des moqueries / du fait que ses collègues se sont moqués", verb: "se soucier de" },
-        { num: 3, marked: "Y", answer: "au projet", verb: "s'opposer à" },
-        { num: 4, marked: "EN", answer: "des risques", verb: "s'accommoder de" },
-        { num: 5, marked: "EN", answer: "du projet / de cette réussite", verb: "se souvenir de" },
-        { num: 6, marked: "Y", answer: "à la réussite / au succès", verb: "s'attendre à" },
-      ]
+        { num: 1, target: "a ce projet ambitieux", answer: "Il s'y est prepare", verb: "se preparer a" },
+        { num: 2, target: "des moqueries de ses collegues", answer: "il ne s'en est pas soucie", verb: "se soucier de" },
+        { num: 3, target: "au projet", answer: "Le directeur s'y est oppose", verb: "s'opposer a" },
+        { num: 4, target: "des risques", answer: "il s'en est accommode", verb: "s'accommoder de" },
+        { num: 5, target: "du projet", answer: "Tout le monde s'en souviendra", verb: "se souvenir de" },
+        { num: 6, target: "a cette reussite", answer: "Thomas s'y attendait", verb: "s'attendre a" },
+      ],
     },
     {
       title: "L'expatriation de Claire",
-      text: "Claire a quitté la France il y a trois ans. Elle (1) EN est partie sans hésiter. Elle s'est installée à Séoul et elle s'(2) Y est vite habituée. Au début, ses amis lui manquaient. Elle s'(3) EN plaignait souvent au téléphone. Mais elle s'est rendu compte de sa chance et elle s'(4) EN est réjouie. Maintenant, elle tient à cette vie qu'elle s'est construite. Elle (5) Y tient plus que tout. Si on lui proposait de rentrer, elle ne s'(6) Y résoudrait pas facilement.",
+      text: "Claire a quitte la France il y a trois ans. (1) Elle est partie de la France sans hesiter. Elle s'est installee a Seoul et (2) elle s'est vite habituee a la vie a Seoul. Au debut, ses amis lui manquaient. (3) Elle se plaignait souvent du manque de ses amis au telephone. Mais elle s'est rendu compte de sa chance et (4) elle s'est rejouie de sa chance. Maintenant, elle tient a cette vie qu'elle s'est construite. (5) Elle tient a cette vie plus que tout. Si on lui proposait de rentrer, (6) elle ne se resoudrait pas facilement a rentrer.",
+      textEn: "Claire left France three years ago. (1) She left France without hesitating. She settled in Seoul and (2) quickly got used to life in Seoul. At first, she missed her friends. (3) She often complained on the phone about missing her friends. But she realized how lucky she was and (4) rejoiced in her good fortune. Now she is attached to the life she has built for herself. (5) She cares about that life more than anything. If someone suggested going back, (6) she would not easily bring herself to go back.",
       questions: [
-        { num: 1, marked: "EN", answer: "de France", verb: "partir de" },
-        { num: 2, marked: "Y", answer: "à Séoul / à la vie à Séoul", verb: "s'habituer à" },
-        { num: 3, marked: "EN", answer: "du manque de ses amis / de la situation", verb: "se plaindre de" },
-        { num: 4, marked: "EN", answer: "de sa chance", verb: "se réjouir de" },
-        { num: 5, marked: "Y", answer: "à cette vie", verb: "tenir à" },
-        { num: 6, marked: "Y", answer: "à rentrer / au retour", verb: "se résoudre à" },
-      ]
+        { num: 1, target: "de la France", answer: "Elle en est partie", verb: "partir de" },
+        { num: 2, target: "a la vie a Seoul", answer: "elle s'y est vite habituee", verb: "s'habituer a" },
+        { num: 3, target: "du manque de ses amis", answer: "Elle s'en plaignait souvent", verb: "se plaindre de" },
+        { num: 4, target: "de sa chance", answer: "elle s'en est rejouie", verb: "se rejouir de" },
+        { num: 5, target: "a cette vie", answer: "Elle y tient plus que tout", verb: "tenir a" },
+        { num: 6, target: "a rentrer", answer: "elle ne s'y resoudrait pas facilement", verb: "se resoudre a" },
+      ],
     },
   ],
 };
@@ -272,10 +283,62 @@ CRITICAL FOR WRONG PRONOUN: When the student uses en instead of y or vice versa,
 2. Explain the rule: en replaces "de + X", y replaces "a + X"
 3. Clarify that it's the verb's preposition that decides, not the type of noun`;
 
-const AI_STORY = `You are a strict but encouraging French grammar teacher. The student reads a story with numbered en/y markers and must identify what each pronoun replaces.
+const AI_STORY = `You are a strict but encouraging French grammar teacher. The student reads a short French passage where repeated complements are numbered in context.
+For each numbered item, the student must rewrite that part more naturally using en or y.
 Respond ONLY with JSON — no markdown, no backticks:
 {"verdict":"perfect"|"acceptable"|"wrong","feedback_fr":"1-2 sentences FR","feedback_en":"2-3 sentences EN","corrections":["..."]}
-Be flexible with wording but the core referent must be correct. For each wrong answer, name the verb and its preposition to explain why en or y was used.`;
+Be flexible with wording, but the rewrite must use the correct pronoun and natural word order. For wrong answers, explain how the repeated phrase should be reduced with en or y.`;
+
+function renderStoryText(text, questions = []) {
+  const segments = text.split(/(\(\d+\))/g);
+
+  return segments.map((segment, index) => {
+    const markerMatch = segment.match(/^\((\d+)\)$/);
+    if (markerMatch) {
+      return (
+        <span key={`marker-${markerMatch[1]}-${index}`} className="font-semibold text-brand-text">
+          {segment}
+        </span>
+      );
+    }
+
+    const previousMarker = segments[index - 1];
+    const numMatch = previousMarker?.match(/^\((\d+)\)$/);
+    const activeQuestion = numMatch
+      ? questions.find(item => String(item.num) === numMatch[1])
+      : null;
+
+    if (!activeQuestion || !activeQuestion.target || !segment.includes(activeQuestion.target)) {
+      return <span key={`story-${index}`}>{segment}</span>;
+    }
+
+    const targetIndex = segment.indexOf(activeQuestion.target);
+    const before = segment.slice(0, targetIndex);
+    const target = segment.slice(targetIndex, targetIndex + activeQuestion.target.length);
+    const after = segment.slice(targetIndex + activeQuestion.target.length);
+
+    return (
+      <span key={`story-${activeQuestion.num}-${index}`}>
+        {before}
+        <span className="rounded-md bg-sky-100 px-1.5 py-0.5 font-semibold text-sky-700">{target}</span>
+        {after}
+      </span>
+    );
+  });
+}
+
+function getVerdictMeta(verdict) {
+  const map = {
+    perfect: { c: "#22C55E", bg: "#DCFCE7", label: "Correct" },
+    acceptable: { c: "#D97706", bg: "#FEF3C7", label: "Mostly right" },
+    minor_errors: { c: "#D97706", bg: "#FEF3C7", label: "Needs polish" },
+    wrong_pronoun: { c: "#EF4444", bg: "#FEE2E2", label: "Wrong pronoun" },
+    wrong_preposition: { c: "#EF4444", bg: "#FEE2E2", label: "Wrong preposition" },
+    wrong: { c: "#EF4444", bg: "#FEE2E2", label: "Try again" },
+  };
+
+  return map[verdict] || map.wrong;
+}
 
 export default function EnYPractice() {
   const [level, setLevel] = useState(null);
@@ -294,6 +357,9 @@ export default function EnYPractice() {
   const [voiceOk, setVoiceOk] = useState(false);
   const [showChars, setShowChars] = useState(false);
   const [activeStoryInput, setActiveStoryInput] = useState(null);
+  const [showCustomize, setShowCustomize] = useState(false);
+  const [selectedLevel, setSelectedLevel] = useState("B1");
+  const [selectedMode, setSelectedMode] = useState("transform");
   const inputRef = useRef(null);
   const recRef = useRef(null);
 
@@ -398,6 +464,28 @@ export default function EnYPractice() {
     return common / Math.max(wa.length, wb.length);
   }
 
+  function tokens(text) {
+    return norm(text).split(" ").filter(Boolean);
+  }
+
+  function orderSimilarity(a, b) {
+    const ta = tokens(a);
+    const tb = tokens(b);
+    const dp = Array.from({ length: ta.length + 1 }, () => Array(tb.length + 1).fill(0));
+
+    for (let i = 1; i <= ta.length; i++) {
+      for (let j = 1; j <= tb.length; j++) {
+        if (ta[i - 1] === tb[j - 1]) {
+          dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+          dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+    }
+
+    return dp[ta.length][tb.length] / Math.max(ta.length, tb.length, 1);
+  }
+
   function hasPronouns(text) {
     const n = norm(text);
     return { en: /\ben\b/.test(n), y: /\by\b/.test(n) };
@@ -405,6 +493,73 @@ export default function EnYPractice() {
 
   function needsPronouns(ref) {
     return hasPronouns(ref);
+  }
+
+  function storyVariants(item) {
+    return [item.answer, ...(item.acceptable || [])].filter(Boolean);
+  }
+
+  function bestStoryMatch(userAns, item) {
+    const variants = storyVariants(item);
+    let best = { sim: 0, orderSim: 0, target: variants[0] || item.answer };
+
+    variants.forEach(variant => {
+      const sim = similarity(userAns, variant);
+      const orderSim = orderSimilarity(userAns, variant);
+      if (sim > best.sim || (sim === best.sim && orderSim > best.orderSim)) {
+        best = { sim, orderSim, target: variant };
+      }
+    });
+
+    return best;
+  }
+
+  function evaluateStoryItem(userAns, item) {
+    const userP = hasPronouns(userAns);
+    const refP = needsPronouns(item.answer);
+    const expectedPronoun = refP.en ? "en" : "y";
+    const wrongPronoun = refP.en ? userP.y && !userP.en : userP.en && !userP.y;
+    const missingPronoun = refP.en ? !userP.en : !userP.y;
+
+    if (wrongPronoun) {
+      return {
+        ok: false,
+        severity: "wrong",
+        correction: `(${item.num}) ${item.answer} (${item.verb})`,
+      };
+    }
+
+    if (missingPronoun) {
+      return {
+        ok: false,
+        severity: "wrong",
+        correction: `(${item.num}) Add ${expectedPronoun}: ${item.answer} (${item.verb})`,
+      };
+    }
+
+    const best = bestStoryMatch(userAns, item);
+    const trimmedUser = norm(userAns);
+    const trimmedBest = norm(best.target);
+    const startsWithModel = trimmedUser.startsWith(trimmedBest);
+    const tinyExtraTail = startsWithModel && trimmedUser.slice(trimmedBest.length).trim().length <= 2;
+
+    if ((best.sim >= 0.92 && best.orderSim >= 0.92) || tinyExtraTail) {
+      return { ok: true, severity: "perfect" };
+    }
+
+    if (best.sim >= 0.7 && best.orderSim >= 0.7) {
+      return {
+        ok: true,
+        severity: "acceptable",
+        correction: `(${item.num}) ${item.answer} (${item.verb})`,
+      };
+    }
+
+    return {
+      ok: false,
+      severity: "wrong",
+      correction: `(${item.num}) ${item.answer} (${item.verb})`,
+    };
   }
 
   // Offline eval for RESPOND and TRANSFORM (have reference answers)
@@ -446,17 +601,18 @@ export default function EnYPractice() {
         corrections: [`Add '${missing}' before the verb`, `${missing} replaces '${prep} + noun'`], corrected_sentence: ref, ref };
     }
 
-    // Right pronoun, check similarity
+    // Right pronoun, check similarity and word order
     const sim = similarity(userAns, ref);
+    const orderSim = orderSimilarity(userAns, ref);
     const enYOk = (refP.en ? userP.en : true) && (refP.y ? userP.y : true);
 
-    if (sim >= 0.7 && enYOk) {
+    if (sim >= 0.92 && orderSim >= 0.95 && enYOk) {
       return { verdict: "perfect", native_would_understand: true, en_y_correct: true,
         feedback_fr: "Très bien ! La réponse est correcte.",
         feedback_en: "Correct! Right pronoun and structure.",
         corrections: [], corrected_sentence: userAns, ref };
     }
-    if (sim >= 0.45 && enYOk) {
+    if (sim >= 0.72 && orderSim >= 0.9 && enYOk) {
       return { verdict: "acceptable", native_would_understand: true, en_y_correct: true,
         feedback_fr: "Le pronom est bon, mais vérifie la structure.",
         feedback_en: "Right pronoun, but check your sentence structure against the model.",
@@ -469,6 +625,48 @@ export default function EnYPractice() {
       corrections: [], corrected_sentence: ref, ref };
   }
 
+  function enforceStrictReferenceGrammar(parsed, userAns, ref, concept) {
+    if (!parsed || !ref) return parsed;
+
+    const positiveVerdicts = ["perfect", "acceptable", "minor_errors"];
+    if (!positiveVerdicts.includes(parsed.verdict)) return parsed;
+
+    const sim = similarity(userAns, ref);
+    const orderSim = orderSimilarity(userAns, ref);
+    const userP = hasPronouns(userAns);
+    const refP = needsPronouns(ref);
+    const enYOk = (refP.en ? userP.en : true) && (refP.y ? userP.y : true);
+
+    if (enYOk && sim >= 0.92 && orderSim >= 0.95) {
+      return parsed;
+    }
+
+    if (enYOk && sim >= 0.72 && orderSim >= 0.9) {
+      return {
+        ...parsed,
+        verdict: "acceptable",
+        native_would_understand: true,
+        en_y_correct: true,
+        feedback_fr: "Le pronom est bon, mais la grammaire ou l'ordre des mots doit etre plus precis.",
+        feedback_en: "The pronoun choice is right, but the grammar or word order does not fully match correct French.",
+        corrections: [...new Set([...(parsed.corrections || []), "Compare avec le modele"])],
+        corrected_sentence: ref,
+        ref,
+      };
+    }
+
+    return {
+      ...parsed,
+      verdict: "wrong",
+      native_would_understand: false,
+      en_y_correct: enYOk,
+      feedback_fr: `Le pronom est peut-etre bon, mais la phrase n'est pas grammaticalement correcte. ${concept ? `Verifie la structure de ${concept}.` : ""}`,
+      feedback_en: "This should not count as correct: even with the right pronoun, the sentence structure or word order is not grammatical French.",
+      corrections: [...new Set([...(parsed.corrections || []), "Compare avec le modele"])],
+      corrected_sentence: ref,
+      ref,
+    };
+  }
   // Offline eval for FILL (check preposition)
   function offlineEvalFill(userAns, q) {
     const n = norm(userAns);
@@ -520,32 +718,50 @@ export default function EnYPractice() {
 
   // Offline eval for STORY
   function offlineEvalStory(storyAnswers, q) {
-    let correct = 0;
+    let perfect = 0;
+    let acceptable = 0;
     const corrections = [];
-    q.questions.forEach(sq => {
-      const userA = norm(storyAnswers[sq.num] || "");
-      const expected = sq.answer.split("/").map(a => norm(a.trim()));
-      const match = expected.some(exp => {
-        const sim = similarity(userA, exp);
-        // also check if key words overlap
-        const keyWords = exp.split(" ").filter(w => w.length > 2);
-        const hasKeys = keyWords.some(kw => userA.includes(kw));
-        return sim >= 0.5 || hasKeys;
-      });
-      if (match) correct++;
-      else corrections.push(`(${sq.num}) Attendu : ${sq.answer} (${sq.verb})`);
+
+    q.questions.forEach(item => {
+      const evaluation = evaluateStoryItem(storyAnswers[item.num] || "", item);
+      if (evaluation.ok && evaluation.severity === "perfect") perfect++;
+      else if (evaluation.ok) {
+        acceptable++;
+        if (evaluation.correction) corrections.push(evaluation.correction);
+      } else if (evaluation.correction) corrections.push(evaluation.correction);
     });
 
-    const ratio = correct / q.questions.length;
-    if (ratio === 1) {
-      return { verdict: "perfect", feedback_fr: "Parfait ! Tu as identifié tous les compléments.", feedback_en: "You correctly identified all complements.", corrections: [], details: q.questions };
-    }
-    if (ratio >= 0.6) {
-      return { verdict: "acceptable", feedback_fr: `${correct}/${q.questions.length} corrects. Vérifie les autres.`, feedback_en: `${correct}/${q.questions.length} correct. Check the others.`, corrections, details: q.questions };
-    }
-    return { verdict: "wrong", feedback_fr: `Seulement ${correct}/${q.questions.length} corrects. Relis le texte attentivement.`, feedback_en: `Only ${correct}/${q.questions.length} correct. Re-read the text carefully.`, corrections, details: q.questions };
-  }
+    const score = perfect + acceptable * 0.75;
+    const ratio = score / q.questions.length;
 
+    if (perfect === q.questions.length) {
+      return {
+        verdict: "perfect",
+        feedback_fr: "Parfait. Tu as bien raccourci chaque passage avec en ou y.",
+        feedback_en: "You rewrote every numbered part naturally with the right pronoun.",
+        corrections: [],
+        details: q.questions,
+      };
+    }
+
+    if (ratio >= 0.6) {
+      return {
+        verdict: "acceptable",
+        feedback_fr: `${perfect + acceptable}/${q.questions.length} bonnes reformulations. Le choix de en/y est globalement bon, mais verifie encore quelques details.`,
+        feedback_en: `${perfect + acceptable}/${q.questions.length} rewrites work. The en/y logic is mostly right, but a few forms still need tightening.`,
+        corrections,
+        details: q.questions,
+      };
+    }
+
+    return {
+      verdict: "wrong",
+      feedback_fr: `Seulement ${perfect + acceptable}/${q.questions.length} bonnes reformulations. Relis le passage et verifie bien le pronom et l'ordre des mots.`,
+      feedback_en: `Only ${perfect + acceptable}/${q.questions.length} rewrites work. Recheck both the en/y choice and the word order in each sentence.`,
+      corrections,
+      details: q.questions,
+    };
+  }
   // ── API CALL WITH FALLBACK ──
   async function callAI(system, userMsg) {
     const res = await fetch("/api/evaluate", {
@@ -564,7 +780,7 @@ export default function EnYPractice() {
     const q = questions[idx];
 
     if (mode === "story") {
-      const unanswered = q.questions.filter(sq => !storyAnswers[sq.num]?.trim());
+      const unanswered = q.questions.filter(item => !storyAnswers[item.num]?.trim());
       if (unanswered.length > 0) return;
     } else if (!input.trim()) return;
 
@@ -583,8 +799,7 @@ export default function EnYPractice() {
         parsed = await callAI(AI_TRANSFORM, `Original: "${q.original}"\nExpected: "${q.answer}"\nPronoun needed: ${q.pronoun}\nVerb: ${q.verb}\nStudent: "${input}"`);
         parsed.ref = q.answer;
       } else {
-        const answersStr = q.questions.map(sq => `(${sq.num}) Student: "${storyAnswers[sq.num] || ""}" / Expected: "${sq.answer}" / Verb: ${sq.verb}`).join("\n");
-        parsed = await callAI(AI_STORY, `Story: "${q.text}"\n\nAnswers:\n${answersStr}`);
+        parsed = offlineEvalStory(storyAnswers, q);
         parsed.details = q.questions;
       }
     } catch {
@@ -600,8 +815,17 @@ export default function EnYPractice() {
         parsed.ref = q.answer;
       } else {
         parsed = offlineEvalStory(storyAnswers, q);
+        parsed.details = q.questions;
       }
       parsed.isOffline = true;
+    }
+
+    if (mode === "respond") {
+      const submitPol = polarities[idx];
+      const ref = parsed?.ref || (submitPol === "positif" ? q.correctPos : q.correctNeg);
+      parsed = enforceStrictReferenceGrammar(parsed, input, ref, q.concept);
+    } else if (mode === "transform") {
+      parsed = enforceStrictReferenceGrammar(parsed, input, parsed?.ref || q.answer, q.verb);
     }
 
     setResult(parsed);
@@ -648,104 +872,212 @@ export default function EnYPractice() {
   const pol = polarities?.[idx];
 
   const VS = {
-    perfect: { c: "#0a5c2f", bg: "#d4edda", label: "Parfait" },
-    acceptable: { c: "#8a4500", bg: "#ffecd2", label: "Compris, mais..." },
-    minor_errors: { c: "#6b5900", bg: "#fff3cd", label: "Quelques erreurs" },
-    wrong_pronoun: { c: "#9a0007", bg: "#f8d7da", label: "Mauvais pronom" },
-    wrong_preposition: { c: "#9a0007", bg: "#f8d7da", label: "Mauvaise preposition" },
-    wrong: { c: "#9a0007", bg: "#f8d7da", label: "A revoir" },
+    perfect: { c: "#22C55E", bg: "#DCFCE7", label: "Correct" },
+    acceptable: { c: "#D97706", bg: "#FEF3C7", label: "Mostly right" },
+    minor_errors: { c: "#D97706", bg: "#FEF3C7", label: "Needs polish" },
+    wrong_pronoun: { c: "#EF4444", bg: "#FEE2E2", label: "Wrong pronoun" },
+    wrong_preposition: { c: "#EF4444", bg: "#FEE2E2", label: "Wrong preposition" },
+    wrong: { c: "#EF4444", bg: "#FEE2E2", label: "Try again" },
   };
 
   const MODES_CONFIG = [
-    { id: "respond", title: "Répondre", desc: "Answer with en/y" },
-    { id: "fill", title: "Compléter", desc: "Fill the blank" },
-    { id: "transform", title: "Transformer", desc: "Rewrite sentence" },
-    { id: "story", title: "Histoire", desc: "Read & identify" },
+    { id: "respond", title: "Répondre", desc: "Answer daily questions" },
+    { id: "fill", title: "Compléter", desc: "Complete the sentence freely" },
+    { id: "transform", title: "Transformer", desc: "Rewrite more naturally" },
+    { id: "story", title: "Histoire", desc: "Edit a short passage" },
   ];
 
-  // ── HOME ──
+  const v = result ? (VS[result.verdict] || VS.wrong) : null;
+  const modeTitle = MODES_CONFIG.find(m => m.id === mode)?.title;
+  const baseInputClass =
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-base text-brand-text outline-none transition placeholder:text-brand-muted focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10";
+  const feedbackInputClass = v
+    ? `${baseInputClass} ${v.c === "#22C55E" ? "border-brand-success bg-green-50" : v.c === "#D97706" ? "border-amber-400 bg-amber-50" : "border-brand-danger bg-red-50"}`
+    : baseInputClass;
+  const progress = questions.length ? ((idx + (result ? 1 : 0)) / questions.length) * 100 : 0;
+
   if (!level) {
     const xpPct = Math.min(100, Math.round((todayXP / DAILY_XP_GOAL) * 100));
-    const nextMode = ["respond", "fill", "transform", "story"][sessionsToday % 4];
-    const nextLevel = LEVELS[Math.min(sessionsToday % 3, LEVELS.length - 1)];
-    const nextModeTitle = MODES_CONFIG.find(m => m.id === nextMode)?.title;
+    const recommendedMode = ["respond", "fill", "transform", "story"][sessionsToday % 4];
+    const recommendedLevel = LEVELS[Math.min(sessionsToday % 3, LEVELS.length - 1)];
+    const activeLevel = selectedLevel || recommendedLevel;
+    const activeMode = selectedMode || recommendedMode;
+    const activeModeTitle = MODES_CONFIG.find(m => m.id === activeMode)?.title;
+    const recommendedModeTitle = MODES_CONFIG.find(m => m.id === recommendedMode)?.title;
 
     return (
-      <div style={S.wrap}>
-        {/* Daily stats bar */}
-        <div style={S.dailyBar}>
-          <div style={S.dailyStat}>
-            <div style={S.dailyNum}>{dailyStreak}</div>
-            <div style={S.dailyLabel}>day streak</div>
-          </div>
-          <div style={S.dailyStat}>
-            <div style={S.dailyNum}>{totalXP}</div>
-            <div style={S.dailyLabel}>total XP</div>
-          </div>
-          <div style={S.dailyStat}>
-            <div style={{ ...S.dailyNum, color: hearts <= 1 ? "#9a0007" : "#111" }}>{hearts}</div>
-            <div style={S.dailyLabel}>hearts</div>
-          </div>
-        </div>
+      <PracticeShell>
+        <section className="space-y-10 pt-4">
+          <div className="space-y-6">
+            <p className="text-sm font-medium text-brand-primary">French daily practice</p>
+            <div className="space-y-4">
+              <h1 className="max-w-[13ch] text-[31px] font-bold leading-[1.02] tracking-[-0.03em] text-brand-text">
+                Build a daily French practice habit.
+              </h1>
+              <p className="max-w-[32ch] text-[16px] leading-6 text-brand-muted">
+                Practice a short set each day and get feedback as you go, without turning your first screen into a menu.
+              </p>
+            </div>
 
-        {/* XP progress toward daily goal */}
-        <div style={S.xpSection}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <span style={S.xpLabel}>Today's goal</span>
-            <span style={S.xpLabel}>{todayXP} / {DAILY_XP_GOAL} XP</span>
+            <button
+              type="button"
+              onClick={() => start(activeLevel, activeMode)}
+              className="w-full rounded-2xl bg-brand-primary px-5 py-4 text-left text-white transition hover:bg-[#4d31ad]"
+            >
+              <p className="text-lg font-bold leading-tight">Start today's practice</p>
+              <p className="mt-1 text-sm text-white/75">
+                {activeLevel} · {activeModeTitle}
+              </p>
+            </button>
           </div>
-          <div style={S.xpBar}>
-            <div style={{ ...S.xpFill, width: `${xpPct}%`, background: dailyGoalMet ? "#0a5c2f" : "#0f2b4a" }} />
-          </div>
-          {dailyGoalMet && <div style={S.goalDone}>Daily goal reached! Keep going for bonus XP.</div>}
-        </div>
 
-        {/* Daily practice CTA — the big button */}
-        {!dailyGoalMet && (
-          <button style={S.dailyCTA} onClick={() => start(nextLevel, nextMode)}>
-            <div style={S.ctaTitle}>Start today's practice</div>
-            <div style={S.ctaDesc}>{nextLevel} — {nextModeTitle}</div>
-          </button>
-        )}
-        {dailyGoalMet && (
-          <button style={{ ...S.dailyCTA, background: "#0a5c2f" }} onClick={() => start(nextLevel, nextMode)}>
-            <div style={S.ctaTitle}>Keep practicing</div>
-            <div style={S.ctaDesc}>{nextLevel} — {nextModeTitle}</div>
-          </button>
-        )}
-
-        {/* Hearts warning */}
-        {hearts <= 1 && hearts > 0 && (
-          <div style={S.heartsWarn}>Last heart! Get this next session right or wait until tomorrow to refill.</div>
-        )}
-        {hearts <= 0 && (
-          <div style={S.heartsOut}>No hearts left. Come back tomorrow for a fresh start. Hearts refill daily.</div>
-        )}
-
-        {/* Choose your own */}
-        <div style={{ ...S.sectionLabel, marginTop: 20 }}>Or choose a specific exercise</div>
-        <div style={S.stack}>
-          {LEVELS.map((l) => (
-            <div key={l} style={S.levelRow}>
-              <div style={S.levelHeader}>
-                <span style={S.lName}>{l}</span>
+          <div className="space-y-5 rounded-3xl border border-brand-primary/10 bg-white/70 p-5">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-brand-muted">Today</p>
+                <p className="mt-1 text-lg font-bold text-brand-text">
+                  {todayXP >= DAILY_XP_GOAL ? "Daily goal reached" : `${DAILY_XP_GOAL - todayXP} XP left today`}
+                </p>
               </div>
-              <div style={S.modeGrid}>
-                {MODES_CONFIG.map(m => (
-                  <button key={m.id} style={{ ...S.modeBtn, opacity: hearts <= 0 ? 0.4 : 1 }} onClick={() => hearts > 0 && start(l, m.id)} disabled={hearts <= 0}>
-                    <div style={S.modeBtnTitle}>{m.title}</div>
-                    <div style={S.modeBtnDesc}>{m.desc}</div>
-                  </button>
-                ))}
+              <div className="rounded-full bg-brand-primary/10 px-3 py-1 text-sm font-medium text-brand-primary">
+                {todayXP}/{DAILY_XP_GOAL}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+
+            <div className="h-2 overflow-hidden rounded-full bg-brand-primary/10">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${dailyGoalMet ? "bg-brand-success" : "bg-brand-primary"}`}
+                style={{ width: `${xpPct}%` }}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 pt-1">
+              <div>
+                <p className="text-[13px] text-brand-muted">Streak</p>
+                <p className="mt-1 text-2xl font-bold tracking-[-0.02em] text-brand-text">{dailyStreak}</p>
+              </div>
+              <div>
+                <p className="text-[13px] text-brand-muted">Total XP</p>
+                <p className="mt-1 text-2xl font-bold tracking-[-0.02em] text-brand-text">{totalXP}</p>
+              </div>
+            </div>
+
+            <div className="space-y-3 border-t border-brand-primary/10 pt-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-brand-muted">Current session</p>
+                  <p className="mt-1 text-base font-bold text-brand-text">
+                    {activeLevel} · {activeModeTitle}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCustomize(true)}
+                  className="rounded-full bg-brand-primary/10 px-4 py-2 text-sm font-medium text-brand-primary transition hover:bg-brand-primary/15"
+                >
+                  Customize session
+                </button>
+              </div>
+              <p className="text-sm text-brand-muted">
+                Recommended today: {recommendedLevel} · {recommendedModeTitle}
+              </p>
+            </div>
+          </div>
+
+          {hearts <= 0 ? (
+            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-brand-danger">
+              No hearts left today. Come back tomorrow for a fresh session.
+            </div>
+          ) : null}
+
+          {showCustomize ? (
+            <div className="fixed inset-0 z-50 flex items-end bg-[#1f2937]/35 p-4 sm:items-center sm:justify-center">
+              <div className="w-full max-w-md rounded-[28px] bg-[#fcfaf6] p-5 shadow-card">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-medium text-brand-primary">Customize session</p>
+                    <h2 className="mt-1 text-2xl font-bold tracking-[-0.02em] text-brand-text">
+                      Choose how you want to practice.
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowCustomize(false)}
+                    className="rounded-full bg-white px-3 py-2 text-sm font-medium text-brand-muted"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div className="mt-6 space-y-6">
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium text-brand-muted">Level</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {LEVELS.map(option => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setSelectedLevel(option)}
+                          className={`rounded-2xl px-3 py-3 text-sm font-medium transition ${
+                            activeLevel === option
+                              ? "bg-brand-primary text-white"
+                              : "bg-white text-brand-text ring-1 ring-brand-primary/10 hover:ring-brand-primary/30"
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium text-brand-muted">Exercise type</p>
+                    <div className="flex flex-wrap gap-2">
+                      {MODES_CONFIG.map(option => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => setSelectedMode(option.id)}
+                          className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                            activeMode === option.id
+                              ? "bg-brand-primary text-white"
+                              : "bg-white text-brand-text ring-1 ring-brand-primary/10 hover:ring-brand-primary/30"
+                          }`}
+                        >
+                          {option.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowCustomize(false)}
+                    className="flex-1 rounded-2xl bg-white px-4 py-3 text-sm font-medium text-brand-text ring-1 ring-brand-primary/10"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCustomize(false);
+                      start(activeLevel, activeMode);
+                    }}
+                    className="flex-1 rounded-2xl bg-brand-primary px-4 py-3 text-sm font-medium text-white"
+                  >
+                    Start this session
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </section>
+      </PracticeShell>
     );
   }
 
-  // ── RESULTS ──
   if (done) {
     const pct = score.total > 0 ? Math.round((score.perfect / score.total) * 100) : 0;
     const sessionXP = score.perfect * XP_PERFECT + score.ok * XP_OK + score.wrong * XP_WRONG;
@@ -753,374 +1085,260 @@ export default function EnYPractice() {
     const outOfHearts = hearts <= 0;
 
     return (
-      <div style={S.wrap}>
-        {/* Session XP earned */}
-        <div style={S.hero}>
-          <div style={{ fontSize: 48, fontWeight: 700, color: pct >= 70 ? "#0a5c2f" : pct >= 40 ? "#8a4500" : "#9a0007", fontFamily: "Georgia, serif" }}>
-            +{sessionXP} XP
+      <PracticeShell>
+        <section className="space-y-6 rounded-[28px] bg-white p-6 text-center shadow-card">
+          <div className="space-y-2">
+            <p className={`text-5xl font-semibold ${pct >= 70 ? "text-brand-success" : pct >= 40 ? "text-amber-600" : "text-brand-danger"}`}>
+              +{sessionXP} XP
+            </p>
+            <h1 className="text-3xl font-semibold text-brand-text">
+              {pct >= 80 ? "Excellent session" : pct >= 50 ? "Good effort" : "Keep practicing"}
+            </h1>
+            <p className="text-base text-brand-muted">
+              {level} - {modeTitle}
+            </p>
           </div>
-          <h1 style={{ ...S.h1, fontSize: 24, marginTop: 8 }}>
-            {pct >= 80 ? "Excellent session!" : pct >= 50 ? "Good effort!" : "Keep practicing!"}
-          </h1>
-          <p style={{ ...S.sub, fontSize: 14, marginTop: 4 }}>{level} — {MODES_CONFIG.find(m => m.id === mode)?.title}</p>
-        </div>
 
-        {/* Score breakdown */}
-        <div style={S.row3}>
-          <div style={{ ...S.sBox, background: "#d4edda" }}><div style={S.sN}>{score.perfect}</div><div style={S.sL}>Parfait</div></div>
-          <div style={{ ...S.sBox, background: "#ffecd2" }}><div style={S.sN}>{score.ok}</div><div style={S.sL}>Presque</div></div>
-          <div style={{ ...S.sBox, background: "#f8d7da" }}><div style={S.sN}>{score.wrong}</div><div style={S.sL}>A revoir</div></div>
-        </div>
-
-        {/* Daily progress */}
-        <div style={S.xpSection}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <span style={S.xpLabel}>Daily goal</span>
-            <span style={S.xpLabel}>{todayXP} / {DAILY_XP_GOAL} XP</span>
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded-2xl bg-green-50 p-4">
+              <p className="text-2xl font-semibold text-brand-success">{score.perfect}</p>
+              <p className="text-sm text-brand-muted">Correct</p>
+            </div>
+            <div className="rounded-2xl bg-amber-50 p-4">
+              <p className="text-2xl font-semibold text-amber-600">{score.ok}</p>
+              <p className="text-sm text-brand-muted">Close</p>
+            </div>
+            <div className="rounded-2xl bg-red-50 p-4">
+              <p className="text-2xl font-semibold text-brand-danger">{score.wrong}</p>
+              <p className="text-sm text-brand-muted">Review</p>
+            </div>
           </div>
-          <div style={S.xpBar}>
-            <div style={{ ...S.xpFill, width: `${xpPct}%`, background: dailyGoalMet ? "#0a5c2f" : "#0f2b4a" }} />
-          </div>
-          {dailyGoalMet && <div style={S.goalDone}>Daily goal reached!</div>}
-        </div>
 
-        {/* Streak + hearts */}
-        <div style={{ ...S.dailyBar, marginBottom: 16 }}>
-          <div style={S.dailyStat}>
-            <div style={S.dailyNum}>{dailyStreak}</div>
-            <div style={S.dailyLabel}>day streak</div>
+          <div className="rounded-2xl bg-brand-canvas p-4 text-left">
+            <div className="mb-3 flex items-center justify-between text-sm text-brand-muted">
+              <span>Daily goal</span>
+              <span>{todayXP} / {DAILY_XP_GOAL} XP</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-brand-primary/10">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${dailyGoalMet ? "bg-brand-success" : "bg-brand-primary"}`}
+                style={{ width: `${xpPct}%` }}
+              />
+            </div>
           </div>
-          <div style={S.dailyStat}>
-            <div style={{ ...S.dailyNum, color: hearts <= 1 ? "#9a0007" : "#111" }}>{hearts}</div>
-            <div style={S.dailyLabel}>hearts left</div>
+
+          <div className="grid grid-cols-2 gap-3 rounded-2xl bg-brand-canvas p-4">
+            <div>
+              <p className="text-2xl font-semibold text-brand-text">{dailyStreak}</p>
+              <p className="text-sm text-brand-muted">day streak</p>
+            </div>
+            <div>
+              <p className={`text-2xl font-semibold ${hearts <= 1 ? "text-brand-danger" : "text-brand-text"}`}>{hearts}</p>
+              <p className="text-sm text-brand-muted">hearts left</p>
+            </div>
           </div>
-        </div>
 
-        {/* Out of hearts */}
-        {outOfHearts && (
-          <div style={S.heartsOut}>No hearts left today. Come back tomorrow!</div>
-        )}
+          {outOfHearts ? (
+            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-brand-danger">
+              No hearts left today. Come back tomorrow.
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => start(level, mode)}
+              className={`w-full rounded-xl px-4 py-3 text-base font-medium text-white transition ${
+                dailyGoalMet ? "bg-brand-success hover:bg-green-600" : "bg-brand-primary hover:bg-[#4d31ad]"
+              }`}
+            >
+              {dailyGoalMet ? "Practice more" : `${DAILY_XP_GOAL - todayXP} XP to daily goal`}
+            </button>
+          )}
 
-        {/* CTAs */}
-        {!dailyGoalMet && !outOfHearts && (
-          <button style={S.dailyCTA} onClick={() => start(level, mode)}>
-            <div style={S.ctaTitle}>{DAILY_XP_GOAL - todayXP} XP to daily goal</div>
-            <div style={S.ctaDesc}>Keep going — one more session</div>
+          <button
+            type="button"
+            onClick={() => {
+              setLevel(null);
+              setMode(null);
+            }}
+            className="w-full rounded-xl border border-brand-primary/20 bg-white px-4 py-3 text-base font-medium text-brand-primary transition hover:border-brand-primary/40"
+          >
+            Back to menu
           </button>
-        )}
-        {dailyGoalMet && !outOfHearts && (
-          <button style={{ ...S.dailyCTA, background: "#0a5c2f" }} onClick={() => start(level, mode)}>
-            <div style={S.ctaTitle}>Practice more</div>
-            <div style={S.ctaDesc}>Every session makes you faster</div>
-          </button>
-        )}
-        <button style={S.btn2} onClick={() => { setLevel(null); setMode(null); }}>Back to menu</button>
-      </div>
+        </section>
+      </PracticeShell>
     );
   }
 
-  // ── QUESTION ──
-  const v = result ? (VS[result.verdict] || VS.wrong) : null;
-  const modeTitle = MODES_CONFIG.find(m => m.id === mode)?.title;
+  const instruction =
+    mode === "respond"
+      ? "Replace with en or y"
+      : mode === "fill"
+        ? "Complete with the missing complement"
+        : mode === "transform"
+          ? "Rewrite using en or y"
+          : "Rewrite each numbered part with en or y";
 
-  return (
-    <div style={S.wrap}>
-      <div style={S.top}>
-        <button style={S.back} onClick={() => { setLevel(null); setMode(null); }}>Back</button>
-        <div style={S.topR}>
-          <span style={S.tag}>{level}</span>
-          <span style={S.modeTagH}>{modeTitle}</span>
-          <span style={S.cnt}>{idx + 1}/{questions.length}</span>
-          <span style={{ ...S.cnt, color: hearts <= 1 ? "#9a0007" : "#666" }}>Hearts: {hearts}</span>
-        </div>
-      </div>
+  const label =
+    mode === "respond"
+      ? "Question"
+      : mode === "fill"
+        ? "Complete"
+        : mode === "transform"
+          ? "Transform"
+          : "Story";
 
-      {streak >= 2 && <div style={S.streakBar}>{streak} correct in a row</div>}
-      <div style={S.progBar}><div style={{ ...S.progFill, width: `${((idx + (result ? 1 : 0)) / questions.length) * 100}%` }} /></div>
+  const question =
+    mode === "respond" ? q.prompt : mode === "fill" ? q.sentence : mode === "transform" ? q.original : q.title;
 
-      {/* MODE-SPECIFIC CONTENT */}
-
-      {/* RESPOND */}
-      {mode === "respond" && (
-        <>
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ ...S.polTag, background: pol === "positif" ? "#e8f5e9" : "#ffebee", color: pol === "positif" ? "#2e7d32" : "#c62828" }}>
-              Réponds au {pol}
-            </div>
-          </div>
-          <div style={S.qBox}>
-            <div style={S.qLbl}>Question</div>
-            <div style={S.qTxt}>{q.prompt}</div>
-          </div>
-        </>
-      )}
-
-      {/* FILL */}
-      {mode === "fill" && (
-        <>
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ ...S.polTag, background: "#eef2f7", color: "#1a3a5c" }}>Complète avec un nom ou une action</div>
-          </div>
-          <div style={S.qBox}>
-            <div style={S.qLbl}>Complète</div>
-            <div style={S.qTxt}>{q.sentence}</div>
-          </div>
-        </>
-      )}
-
-      {/* TRANSFORM */}
-      {mode === "transform" && (
-        <>
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ ...S.polTag, background: "#eef2f7", color: "#1a3a5c" }}>Réécris avec en ou y</div>
-          </div>
-          <div style={S.qBox}>
-            <div style={S.qLbl}>Transforme</div>
-            <div style={S.qTxt}>{q.original}</div>
-          </div>
-        </>
-      )}
-
-      {/* STORY */}
-      {mode === "story" && (
-        <>
-          <div style={S.qBox}>
-            <div style={S.qLbl}>{q.title}</div>
-            <div style={{ fontSize: 16, lineHeight: 1.6, fontWeight: 400 }}>
-              {q.text.split(/\((\d+)\)\s*(EN|Y)/g).map((part, i) => {
-                if (/^\d+$/.test(part)) return null;
-                if (part === "EN" || part === "Y") {
-                  const num = q.text.split(/\((\d+)\)\s*(EN|Y)/g)[i - 1];
-                  return <span key={i} style={{ background: "#ffebee", color: "#c62828", fontWeight: 700, padding: "1px 4px", borderRadius: 3 }}>({num}) {part}</span>;
-                }
-                return <span key={i}>{part}</span>;
-              })}
-            </div>
-          </div>
-          <div style={S.qLbl}>Que remplace chaque EN/Y ?</div>
-          {q.questions.map(sq => (
-            <div key={sq.num} style={{ marginBottom: 8 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a3a5c", marginBottom: 3 }}>({sq.num}) {sq.marked} →</div>
-              <div style={S.inRow}>
-                <input
-                  style={{ ...S.inp, borderColor: result ? (v?.c || "#ccc") : "#ccc", background: result ? (v?.bg || "#fff") : "#fff" }}
-                  value={storyAnswers[sq.num] || ""}
-                  onChange={e => setStoryAnswers(prev => ({ ...prev, [sq.num]: e.target.value }))}
-                  placeholder="Que remplace-t-il ?"
-                  disabled={!!result || loading}
-                  autoComplete="on" autoCorrect="on" autoCapitalize="sentences" spellCheck={true} lang="fr"
-                />
-                {voiceOk && !result && (
-                  <button style={{ ...S.mic, background: listening && activeStoryInput === sq.num ? "#c62828" : "#1a3a5c" }} onClick={() => toggleMic(sq.num)}>
-                    {listening && activeStoryInput === sq.num ? "Stop" : "Mic"}
-                  </button>
-                )}
-              </div>
-              {result && (
-                <div style={{ fontSize: 12, color: "#555", fontStyle: "italic", marginTop: 2 }}>
-                  → {sq.answer} ({sq.verb})
-                </div>
-              )}
+  const inputContent =
+    mode === "story" ? (
+      <div className="space-y-4 text-left">
+        <div className="rounded-2xl bg-brand-canvas p-4 text-base leading-7 text-brand-text">{renderStoryText(q.text, q.questions)}</div>
+        <p className="text-sm text-brand-muted">Rewrite each numbered sentence more naturally with en or y.</p>
+        <div className="space-y-3">
+          {q.questions.map(item => (
+            <div key={item.num} className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
+              <p className="text-sm font-medium text-brand-primary">
+                ({item.num}) Rewrite
+              </p>
+              <input
+                className={`${feedbackInputClass} text-left`}
+                value={storyAnswers[item.num] || ""}
+                onChange={e => setStoryAnswers(prev => ({ ...prev, [item.num]: e.target.value }))}
+                placeholder="Write the shorter en/y version..."
+                disabled={!!result || loading}
+                autoComplete="on"
+                autoCorrect="on"
+                autoCapitalize="sentences"
+                spellCheck={true}
+                lang="fr"
+              />
+              {result ? <p className="text-sm text-brand-muted">-&gt; {item.answer}</p> : null}
             </div>
           ))}
-        </>
-      )}
-
-      {/* INPUT for non-story modes */}
-      {mode !== "story" && (
-        <>
-          <div style={S.inRow}>
-            <input
-              ref={inputRef}
-              style={{ ...S.inp, borderColor: v ? v.c : "#ccc", background: v ? v.bg : "#fff" }}
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => { if (e.key === "Enter" && !result && !loading) submit(); if (e.key === "Enter" && result) next(); }}
-              placeholder={mode === "fill" ? "De... / À... / Du..." : mode === "transform" ? "Réécris la phrase..." : "Ta réponse..."}
-              disabled={!!result || loading}
-              autoComplete="on" autoCorrect="on" autoCapitalize="sentences" spellCheck={true} lang="fr"
-            />
-            {voiceOk && !result && (
-              <button style={{ ...S.mic, background: listening ? "#c62828" : "#1a3a5c" }} onClick={() => toggleMic()}>
-                {listening ? "Stop" : "Mic"}
-              </button>
-            )}
-          </div>
-          {!result && (
-            <div style={{ marginBottom: 8 }}>
-              <button style={S.chToggle} onClick={() => setShowChars(c => !c)}>{showChars ? "masquer ↑" : "àéç…"}</button>
-              {showChars && (
-                <div style={S.chBar}>
-                  {FRENCH_CHARS.map(ch => (<button key={ch} style={S.chBtn} onClick={() => insertChar(ch)}>{ch}</button>))}
-                </div>
-              )}
-            </div>
-          )}
-        </>
-      )}
-
-      {/* SUBMIT */}
-      {!result && (
-        <button style={{ ...S.btn1, opacity: loading ? 0.5 : 1 }} onClick={submit} disabled={loading}>
-          {loading ? "Évaluation…" : "Vérifier"}
-        </button>
-      )}
-
-      {/* RESULT CARD */}
-      {result && v && (
-        <div style={{ ...S.resCard, background: v.bg, borderLeft: `4px solid ${v.c}` }}>
-          <div style={{ fontSize: 18, fontWeight: 700, color: v.c, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span>{v.label}</span>
-            {result.xpEarned && <span style={{ fontSize: 14, color: "#0f2b4a" }}>+{result.xpEarned} XP</span>}
-          </div>
-
-          {mode === "respond" && (
-            <div style={{ display: "flex", gap: 14, fontSize: 13, fontWeight: 600, marginBottom: 10 }}>
-              <span style={{ color: result.en_y_correct ? "#0a5c2f" : "#9a0007" }}>{result.en_y_correct ? "OUI" : "NON"} en/y</span>
-              <span style={{ color: result.native_would_understand ? "#0a5c2f" : "#9a0007" }}>{result.native_would_understand ? "OUI" : "NON"} comprehensible</span>
-            </div>
-          )}
-          {mode === "transform" && result.en_y_correct !== undefined && (
-            <div style={{ display: "flex", gap: 14, fontSize: 13, fontWeight: 600, marginBottom: 10 }}>
-              <span style={{ color: result.en_y_correct ? "#0a5c2f" : "#9a0007" }}>{result.en_y_correct ? "OUI" : "NON"} en/y</span>
-              <span style={{ color: result.native_would_understand ? "#0a5c2f" : "#9a0007" }}>{result.native_would_understand ? "OUI" : "NON"} comprehensible</span>
-            </div>
-          )}
-          {mode === "fill" && (
-            <div style={{ display: "flex", gap: 14, fontSize: 13, fontWeight: 600, marginBottom: 10 }}>
-              <span style={{ color: result.correct_preposition ? "#0a5c2f" : "#9a0007" }}>{result.correct_preposition ? "OUI" : "NON"} preposition</span>
-              <span style={{ color: result.native_would_understand ? "#0a5c2f" : "#9a0007" }}>{result.native_would_understand ? "OUI" : "NON"} comprehensible</span>
-            </div>
-          )}
-
-          {/* Concept shown after answering */}
-          {mode === "respond" && <div style={{ ...S.cTag, marginBottom: 10 }}>{q.concept}</div>}
-          {mode === "fill" && <div style={{ ...S.cTag, marginBottom: 10 }}>{q.pronoun} = {q.verb}</div>}
-          {mode === "transform" && <div style={{ ...S.cTag, marginBottom: 10 }}>{q.pronoun} — {q.verb}</div>}
-
-          {/* English translation */}
-          {mode === "respond" && q.promptEn && (
-            <div style={S.enBox}>
-              <div style={S.enLabel}>English</div>
-              <div>Q: {q.promptEn}</div>
-              <div>A: {pol === "positif" ? (q.posEn || "") : (q.negEn || "")}</div>
-            </div>
-          )}
-          {mode === "transform" && q.originalEn && (
-            <div style={S.enBox}>
-              <div style={S.enLabel}>English</div>
-              <div>Original: {q.originalEn}</div>
-              <div>Answer: {q.answerEn}</div>
-            </div>
-          )}
-          {mode === "fill" && q.sentenceEn && (
-            <div style={S.enBox}>
-              <div style={S.enLabel}>English</div>
-              <div>{q.sentenceEn}</div>
-            </div>
-          )}
-
-          {(mode === "respond" || mode === "transform") && result.corrected_sentence && result.verdict !== "perfect" && (
-            <div style={S.corrBox}><strong>Correction :</strong> {result.corrected_sentence}</div>
-          )}
-          {(mode === "respond" || mode === "transform") && result.ref && (
-            <div style={S.refLine}><strong>Modèle :</strong> {result.ref}</div>
-          )}
-          {mode === "fill" && result.examples && (
-            <div style={S.refLine}><strong>Exemples :</strong> {result.examples.join(" · ")}</div>
-          )}
-
-          {result.feedback_fr && <div style={{ fontSize: 14, marginBottom: 4, lineHeight: 1.4 }}>{result.feedback_fr}</div>}
-          {result.feedback_en && <div style={{ fontSize: 13, color: "#555", marginBottom: 6, lineHeight: 1.4 }}>{result.feedback_en}</div>}
-
-          {result.corrections?.length > 0 && (
-            <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: 8, marginTop: 4 }}>
-              {result.corrections.map((c, i) => (<div key={i} style={{ fontSize: 13, color: "#444", lineHeight: 1.5, marginBottom: 2 }}>→ {c}</div>))}
-            </div>
-          )}
-
-          {result.isOffline && (
-            <div style={S.offlineNotice}>
-              <div style={{ fontWeight: 700, marginBottom: 3 }}>Offline mode</div>
-              <div>Checking structure only (pronoun, preposition, word match). Not checking if your sentence makes sense in context. Connect API for full AI evaluation.</div>
-            </div>
-          )}
         </div>
-      )}
-
-      {result && <button style={S.btn1} onClick={next}>{idx + 1 >= questions.length ? "Voir les résultats" : "Suivante →"}</button>}
-
-      <div style={S.foot}>
-        <span style={{ color: "#0a5c2f" }}>Correct: {score.perfect}</span>
-        <span style={{ color: "#8a4500" }}>Presque: {score.ok}</span>
-        <span style={{ color: "#9a0007" }}>Faux: {score.wrong}</span>
       </div>
-    </div>
+    ) : (
+      <div className="space-y-4">
+        {mode === "respond" && pol ? (
+          <div className="flex justify-center">
+            <div
+              className={`rounded-full px-4 py-2 text-sm font-medium ${
+                pol === "positif" ? "bg-green-50 text-green-700" : "bg-red-50 text-brand-danger"
+              }`}
+            >
+              Answer in the {pol} form
+            </div>
+          </div>
+        ) : null}
+
+        <div className="flex gap-2">
+          <input
+            ref={inputRef}
+            className={feedbackInputClass}
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === "Enter" && !result && !loading) submit();
+              if (e.key === "Enter" && result) next();
+            }}
+            placeholder={mode === "fill" ? "De... / A... / Du..." : mode === "transform" ? "Rewrite the sentence..." : "Your answer..."}
+            disabled={!!result || loading}
+            autoComplete="on"
+            autoCorrect="on"
+            autoCapitalize="sentences"
+            spellCheck={true}
+            lang="fr"
+          />
+          {voiceOk && !result ? (
+            <button
+              type="button"
+              className={`rounded-xl px-4 text-sm font-medium text-white transition ${
+                listening ? "bg-brand-danger" : "bg-brand-secondary"
+              }`}
+              onClick={() => toggleMic()}
+            >
+              {listening ? "Stop" : "Mic"}
+            </button>
+          ) : null}
+        </div>
+
+        {!result ? (
+          <div className="space-y-3">
+            <button
+              type="button"
+              className="text-sm font-medium text-brand-primary underline underline-offset-4"
+              onClick={() => setShowChars(c => !c)}
+            >
+              {showChars ? "Hide accents" : "Show accents"}
+            </button>
+            {showChars ? (
+              <div className="flex flex-wrap justify-center gap-2 rounded-2xl bg-brand-canvas p-3">
+                {FRENCH_CHARS.map(ch => (
+                  <button
+                    key={ch}
+                    type="button"
+                    className="h-10 min-w-10 rounded-lg border border-brand-primary/15 bg-white px-3 font-medium text-brand-text transition hover:border-brand-primary/40"
+                    onClick={() => insertChar(ch)}
+                  >
+                    {ch}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    );
+
+  return (
+    <PracticeShell>
+      <ProgressHeader
+        progress={progress}
+        current={idx + 1}
+        total={questions.length}
+        level={level}
+        modeTitle={modeTitle}
+        hearts={hearts}
+        streak={streak}
+        onBack={() => {
+          setLevel(null);
+          setMode(null);
+        }}
+      />
+
+      <QuestionCard
+        instruction={instruction}
+        label={label}
+        question={question}
+        inputContent={inputContent}
+        submitLabel={loading ? "Checking..." : "Submit"}
+        onSubmit={submit}
+        loading={loading}
+        actionHidden={!!result}
+      />
+
+      {result ? <FeedbackCard result={result} verdict={getVerdictMeta(result.verdict)} mode={mode} question={q} polarity={pol} /> : null}
+
+      {result ? (
+        <button
+          type="button"
+          onClick={next}
+          className="w-full rounded-xl bg-brand-primary px-4 py-3 text-base font-medium text-white transition hover:bg-[#4d31ad]"
+        >
+          {idx + 1 >= questions.length ? "See results" : "Next question"}
+        </button>
+      ) : null}
+
+      <div className="flex justify-center gap-4 text-sm font-medium text-brand-muted">
+        <span className="text-brand-success">Correct: {score.perfect}</span>
+        <span className="text-amber-600">Close: {score.ok}</span>
+        <span className="text-brand-danger">Review: {score.wrong}</span>
+      </div>
+    </PracticeShell>
   );
 }
 
-const S = {
-  wrap: { maxWidth: 520, margin: "0 auto", padding: "16px 16px 48px", fontFamily: "'Source Serif 4','Noto Serif',Georgia,serif", color: "#111", minHeight: "100vh", background: "#faf9f6" },
-  hero: { textAlign: "center", padding: "28px 0 20px" },
-  mark: { fontSize: 40, fontWeight: 700, letterSpacing: ".12em", color: "#0f2b4a", fontFamily: "'DM Serif Display',Georgia,serif", marginBottom: 4 },
-  h1: { fontSize: 22, fontWeight: 400, margin: "4px 0 2px", color: "#111" },
-  sub: { fontSize: 13, color: "#666", fontStyle: "italic", margin: 0 },
-  stack: { display: "flex", flexDirection: "column", gap: 14, marginBottom: 18 },
-  levelRow: { background: "#fff", border: "1.5px solid #d0cdc6", borderRadius: 10, padding: "12px 12px 10px" },
-  levelHeader: { display: "flex", alignItems: "center", gap: 8, marginBottom: 8 },
-  pips: { fontSize: 9, letterSpacing: 4, color: "#0f2b4a" },
-  lName: { fontSize: 16, fontWeight: 700, color: "#0f2b4a" },
-  modeGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 },
-  modeBtn: { background: "#f0ede6", border: "1.5px solid #d0cdc6", borderRadius: 8, padding: "10px 6px", cursor: "pointer", fontFamily: "inherit", textAlign: "center" },
-  modeBtnTitle: { fontSize: 14, fontWeight: 700, color: "#0f2b4a" },
-  modeBtnDesc: { fontSize: 11, color: "#555" },
-  top: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 },
-  back: { background: "none", border: "none", fontSize: 13, color: "#0f2b4a", cursor: "pointer", fontFamily: "inherit", padding: 0, fontWeight: 600 },
-  topR: { display: "flex", alignItems: "center", gap: 6 },
-  tag: { fontSize: 10, background: "#0f2b4a", color: "#fff", padding: "3px 9px", borderRadius: 10, fontWeight: 700 },
-  modeTagH: { fontSize: 10, background: "#d0cdc6", color: "#333", padding: "3px 9px", borderRadius: 10, fontWeight: 700 },
-  cnt: { fontSize: 13, color: "#666", fontWeight: 600, fontVariantNumeric: "tabular-nums" },
-  streakBar: { textAlign: "center", fontSize: 14, padding: "3px 0", color: "#b33600", fontWeight: 700 },
-  progBar: { height: 4, background: "#d0cdc6", borderRadius: 2, marginBottom: 12, overflow: "hidden" },
-  progFill: { height: "100%", background: "#0f2b4a", borderRadius: 2, transition: "width .3s" },
-  polTag: { display: "inline-block", fontSize: 14, fontWeight: 700, padding: "5px 14px", borderRadius: 16 },
-  cTag: { display: "inline-block", fontSize: 11, background: "#d0cdc6", color: "#333", padding: "4px 10px", borderRadius: 10, fontWeight: 700, letterSpacing: ".03em", textTransform: "uppercase" },
-  qBox: { background: "#fff", border: "1.5px solid #d0cdc6", borderRadius: 10, padding: "16px", marginBottom: 10 },
-  qLbl: { fontSize: 11, color: "#666", textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 5, fontWeight: 600 },
-  qTxt: { fontSize: 19, lineHeight: 1.45, fontWeight: 600, color: "#111" },
-  inRow: { display: "flex", gap: 6, marginBottom: 6 },
-  inp: { flex: 1, fontSize: 16, padding: "12px", borderRadius: 8, border: "2px solid #999", fontFamily: "inherit", outline: "none", color: "#111" },
-  mic: { width: 44, height: 44, borderRadius: 8, border: "none", color: "#fff", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  chToggle: { background: "none", border: "none", fontSize: 13, color: "#0f2b4a", cursor: "pointer", fontFamily: "inherit", padding: "2px 0", textDecoration: "underline", fontWeight: 600 },
-  chBar: { display: "flex", flexWrap: "wrap", gap: 4, marginTop: 5, padding: "7px", background: "#e8e5de", borderRadius: 8 },
-  chBtn: { width: 36, height: 36, borderRadius: 6, border: "1.5px solid #bbb", background: "#fff", fontSize: 16, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, color: "#111" },
-  btn1: { width: "100%", fontSize: 15, padding: "13px", borderRadius: 8, border: "none", background: "#0f2b4a", color: "#fff", cursor: "pointer", fontFamily: "inherit", fontWeight: 700, marginBottom: 8 },
-  btn2: { width: "100%", fontSize: 14, padding: "11px", borderRadius: 8, border: "2px solid #0f2b4a", background: "transparent", color: "#0f2b4a", cursor: "pointer", fontFamily: "inherit", fontWeight: 700 },
-  resCard: { borderRadius: 8, padding: "14px 15px", marginBottom: 10 },
-  corrBox: { fontSize: 15, marginBottom: 8, lineHeight: 1.4, padding: "8px 10px", background: "rgba(255,255,255,.7)", borderRadius: 6, color: "#111", fontWeight: 500 },
-  refLine: { fontSize: 14, color: "#333", marginBottom: 8, lineHeight: 1.4, fontStyle: "italic" },
-  enBox: { fontSize: 14, color: "#0f2b4a", background: "#dfe8f0", padding: "10px 12px", borderRadius: 6, marginBottom: 10, lineHeight: 1.5, fontWeight: 500 },
-  enLabel: { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em", color: "#555", marginBottom: 3 },
-  row3: { display: "flex", gap: 10, marginBottom: 18 },
-  sBox: { flex: 1, borderRadius: 10, padding: "13px 8px", textAlign: "center" },
-  sN: { fontSize: 26, fontWeight: 700, color: "#111" },
-  sL: { fontSize: 12, color: "#333", marginTop: 2, fontWeight: 600 },
-  foot: { display: "flex", justifyContent: "center", gap: 18, padding: "14px 0", fontSize: 14, fontWeight: 700, fontVariantNumeric: "tabular-nums" },
-  // Gamification styles
-  dailyBar: { display: "flex", justifyContent: "space-around", padding: "16px 0", marginBottom: 8, borderBottom: "1.5px solid #e8e5de" },
-  dailyStat: { textAlign: "center" },
-  dailyNum: { fontSize: 28, fontWeight: 700, color: "#111", fontFamily: "Georgia, serif" },
-  dailyLabel: { fontSize: 12, color: "#666", fontWeight: 600, marginTop: 2 },
-  xpSection: { marginBottom: 16, padding: "0 4px" },
-  xpLabel: { fontSize: 13, fontWeight: 700, color: "#333" },
-  xpBar: { height: 10, background: "#e8e5de", borderRadius: 5, overflow: "hidden" },
-  xpFill: { height: "100%", borderRadius: 5, transition: "width 0.5s ease" },
-  goalDone: { fontSize: 14, fontWeight: 700, color: "#0a5c2f", textAlign: "center", marginTop: 8 },
-  dailyCTA: { width: "100%", padding: "18px 16px", borderRadius: 12, border: "none", background: "#0f2b4a", color: "#fff", cursor: "pointer", fontFamily: "inherit", textAlign: "center", marginBottom: 12 },
-  ctaTitle: { fontSize: 18, fontWeight: 700, marginBottom: 4 },
-  ctaDesc: { fontSize: 13, opacity: 0.8 },
-  heartsWarn: { fontSize: 14, color: "#8a4500", background: "#ffecd2", padding: "12px 14px", borderRadius: 8, marginBottom: 12, lineHeight: 1.4, fontWeight: 500 },
-  heartsOut: { fontSize: 14, color: "#9a0007", background: "#f8d7da", padding: "12px 14px", borderRadius: 8, marginBottom: 12, lineHeight: 1.4, fontWeight: 500 },
-  sectionLabel: { fontSize: 13, color: "#666", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em", marginBottom: 10 },
-  offlineNotice: { fontSize: 12, color: "#666", background: "#f0ede6", padding: "10px 12px", borderRadius: 6, marginTop: 10, lineHeight: 1.5 },
-};
+
+
+
