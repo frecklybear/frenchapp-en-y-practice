@@ -909,13 +909,13 @@ export default function EnYPractice() {
       <PracticeShell>
         <section className="space-y-10 pt-4">
           <div className="space-y-6">
-            <p className="text-sm font-medium text-brand-primary">French daily practice</p>
+            <p className="text-sm font-medium text-brand-primary">French Daily</p>
             <div className="space-y-4">
               <h1 className="max-w-[13ch] text-[31px] font-bold leading-[1.02] tracking-[-0.03em] text-brand-text">
-                Build a daily French practice habit.
+                Build your confidence through exposure.
               </h1>
               <p className="max-w-[32ch] text-[16px] leading-6 text-brand-muted">
-                Practice a short set each day and get feedback as you go, without turning your first screen into a menu.
+                Try out different exercises and be creative with your French expression!
               </p>
             </div>
 
